@@ -1,0 +1,5 @@
+(executable
+ (name entry)
+ (modes byte)
+ (modules entry)
+ (libraries thunder_worker_app thunder.worker))

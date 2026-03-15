@@ -1,0 +1,4 @@
+(test
+ (name smoke_test)
+ (modules smoke_test)
+ (libraries thunder_worker_app thunder))

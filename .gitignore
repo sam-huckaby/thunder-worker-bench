@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.thunder/
+coverage/
+*.log
+
+results/*
+!results/.gitkeep
+
+apps/thunder-worker/_build/
+apps/thunder-worker/deploy/
+apps/thunder-worker/.thunder/
+apps/thunder-worker/vendor/thunder-framework/_build/

@@ -1,0 +1,4 @@
+(library
+ (name thunder_worker_app)
+ (modules routes middleware)
+ (libraries thunder))

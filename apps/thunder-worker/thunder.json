@@ -1,0 +1,8 @@
+{
+  "app_module": "Routes",
+  "worker_entry_path": "worker/entry.ml",
+  "compiled_runtime_path": "dist/worker/thunder_runtime.mjs",
+  "wrangler_template_path": "wrangler.toml",
+  "deploy_dir": "deploy",
+  "framework_root": "vendor/thunder-framework"
+}

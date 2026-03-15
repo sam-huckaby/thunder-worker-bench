@@ -1,0 +1,17 @@
+{
+  "name": "@bench/bench-runner",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/apps/bench-runner/src/cli.js",
+  "types": "dist/apps/bench-runner/src/cli.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "bench": "node dist/apps/bench-runner/src/cli.js",
+    "test": "vitest run apps/bench-runner"
+  },
+  "dependencies": {
+    "@bench/benchmark-contract": "workspace:*",
+    "@bench/shared-load-shapes": "workspace:*"
+  }
+}

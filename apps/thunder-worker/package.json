@@ -1,0 +1,16 @@
+{
+  "name": "thunder-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "test": "bash scripts/test.sh",
+    "wrangler": "wrangler",
+    "dev": "wrangler dev",
+    "deploy": "bash scripts/deploy.sh",
+    "preview": "opam exec -- dune build"
+  },
+  "devDependencies": {
+    "wrangler": "^4.72.0"
+  }
+}

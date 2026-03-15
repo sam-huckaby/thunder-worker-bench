@@ -1,0 +1,18 @@
+{
+  "name": "@bench/js-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && wrangler deploy --dry-run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run apps/js-worker/test"
+  },
+  "dependencies": {
+    "@bench/benchmark-contract": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.72.0"
+  }
+}

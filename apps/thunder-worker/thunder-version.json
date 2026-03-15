@@ -1,0 +1,5 @@
+{
+  "commit": "a26f24b6a1da2475af7a7954349ac04db18dbb7f",
+  "source": "https://github.com/sam-huckaby/thunder",
+  "notes": "Vendored framework pinned for reproducible benchmark builds."
+}

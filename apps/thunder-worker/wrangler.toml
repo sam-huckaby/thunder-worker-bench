@@ -1,0 +1,10 @@
+name = "thunder-bench"
+main = "worker_runtime/index.mjs"
+account_id = "<your account id here>"
+compatibility_date = "2026-03-14"
+compatibility_flags = ["nodejs_compat"]
+find_additional_modules = true
+workers_dev = true
+
+[observability]
+enabled = true

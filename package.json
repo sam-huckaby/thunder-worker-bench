@@ -1,0 +1,22 @@
+{
+  "name": "thunder-worker-bench",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "type": "module",
+  "scripts": {
+    "build": "corepack pnpm -r --if-present build",
+    "test": "corepack pnpm exec vitest run",
+    "parity": "corepack pnpm exec vitest run packages/shared-test-suite/src/parity.spec.ts",
+    "deploy": "bash scripts/deploy-all.sh",
+    "bench": "bash scripts/run-remote-bench.sh",
+    "bench:smoke": "corepack pnpm --filter @bench/bench-runner build && corepack pnpm --filter @bench/bench-runner bench -- --scenario trivial --rounds 1 --duration 10 --warmup 2 --concurrency 1",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  }
+}

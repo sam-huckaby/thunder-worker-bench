@@ -1,0 +1,105 @@
+
+(subdir dist/worker
+ (rule
+  (alias worker-build)
+  (targets thunder_runtime.mjs (dir thunder_runtime.assets))
+  (deps %{dep:../../worker/entry.bc})
+  (action
+   (run
+    wasm_of_ocaml
+    compile
+     -o
+      thunder_runtime.mjs
+      %{dep:../../worker/entry.bc})))
+
+ (rule
+  (alias worker-build)
+  (target manifest.json)
+  (action
+   (write-file
+    manifest.json
+    "{\n  \"abi_version\": 1,\n  \"app_id\": \"thunder-app\",\n  \"runtime_entry\": \"../../worker_runtime/index.mjs\",\n  \"app_abi\": \"../../worker_runtime/app_abi.mjs\",\n  \"generated_wasm_assets\": \"../../worker_runtime/generated_wasm_assets.mjs\",\n  \"compiled_runtime_backend\": \"../../worker_runtime/compiled_runtime_backend.mjs\",\n  \"bootstrap_module\": \"../../worker_runtime/compiled_runtime_bootstrap.mjs\",\n  \"compiled_runtime\": \"thunder_runtime.mjs\",\n  \"assets_dir\": \"thunder_runtime.assets\"\n}\n"))))
+
+(subdir worker_runtime
+ (rule
+  (alias worker-build)
+  (target generated_wasm_assets.mjs)
+  (deps (glob_files ../dist/worker/thunder_runtime.assets/*.wasm)
+        %{dep:../vendor/thunder-framework/scripts/generate_wasm_asset_map.py})
+  (action
+   (run python3 %{dep:../vendor/thunder-framework/scripts/generate_wasm_asset_map.py}
+    ../dist/worker/thunder_runtime.assets %{target}))))
+
+(alias
+ (name worker-build)
+ (deps
+   dist/worker/thunder_runtime.mjs
+   dist/worker/manifest.json
+   dist/worker/thunder_runtime.assets
+   worker_runtime/generated_wasm_assets.mjs
+   worker/entry.bc))
+
+(rule
+ (alias preview-publish)
+ (deps
+  (alias worker-build)
+  %{dep:wrangler.toml}
+  %{dep:dist/worker/thunder_runtime.mjs}
+  %{dep:dist/worker/manifest.json}
+  %{dep:worker_runtime/index.mjs}
+  %{dep:worker_runtime/app_abi.mjs}
+  %{dep:worker_runtime/compiled_runtime_backend.mjs}
+  %{dep:worker_runtime/compiled_runtime_bootstrap.mjs}
+  %{dep:worker_runtime/generated_wasm_assets.mjs}
+  %{exe:vendor/thunder-framework/packages/thunder_cli/main.exe})
+ (locks thunder_preview_publish)
+(action
+  (chdir %{workspace_root}
+    (setenv THUNDER_FRAMEWORK_ROOT %{workspace_root}/vendor/thunder-framework
+     (run %{exe:vendor/thunder-framework/packages/thunder_cli/main.exe}
+     preview-publish
+     --metadata
+     %{workspace_root}/../../.thunder/preview.json
+     --wrangler-template
+     wrangler.toml
+     --deploy-dir
+     deploy
+     --manifest-path
+     %{dep:dist/worker/manifest.json}
+     --wasm
+     %{dep:dist/worker/thunder_runtime.mjs}
+     --artifact
+     %{dep:dist/worker/thunder_runtime.assets})))))
+
+(rule
+ (alias deploy-prod)
+ (deps
+  (alias worker-build)
+  %{dep:wrangler.toml}
+  %{dep:dist/worker/thunder_runtime.mjs}
+  %{dep:dist/worker/manifest.json}
+  %{dep:worker_runtime/index.mjs}
+  %{dep:worker_runtime/app_abi.mjs}
+  %{dep:worker_runtime/compiled_runtime_backend.mjs}
+  %{dep:worker_runtime/compiled_runtime_bootstrap.mjs}
+  %{dep:worker_runtime/generated_wasm_assets.mjs}
+  %{exe:vendor/thunder-framework/packages/thunder_cli/main.exe})
+(action
+  (chdir %{workspace_root}
+    (setenv THUNDER_FRAMEWORK_ROOT %{workspace_root}/vendor/thunder-framework
+     (run %{exe:vendor/thunder-framework/packages/thunder_cli/main.exe}
+     deploy-prod
+     --wrangler-template
+     wrangler.toml
+     --deploy-dir
+     deploy
+     --manifest-path
+     %{dep:dist/worker/manifest.json}
+     --wasm
+     %{dep:dist/worker/thunder_runtime.mjs}
+     --artifact
+     %{dep:dist/worker/thunder_runtime.assets})))))
+
+(alias
+ (name default)
+ (deps (alias worker-build) (alias preview-publish)))

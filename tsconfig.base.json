@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "baseUrl": ".",
+    "strict": true,
+    "noEmitOnError": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "paths": {
+      "@bench/benchmark-contract": ["packages/benchmark-contract/src/index.ts"],
+      "@bench/shared-load-shapes": ["packages/shared-load-shapes/src/index.ts"],
+      "@bench/shared-test-suite": ["packages/shared-test-suite/src/index.ts"]
+    }
+  }
+}
